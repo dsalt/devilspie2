@@ -547,7 +547,7 @@ int c_set_window_strut(lua_State *lua)
 		if (window) {
 			XChangeProperty(dpy,
 			                wnck_window_get_xid(window),
-			                XInternAtom(dpy, "_NET_WM_STRUT_PARTIAL", False), XA_CARDINAL,
+			                my_wnck_atom_get("_NET_WM_STRUT_PARTIAL"), XA_CARDINAL,
 			                32,
 			                PropModeReplace,
 			                (unsigned char*)struts,
@@ -578,12 +578,12 @@ int c_get_window_strut(lua_State *lua)
 	int len = 0;
 
 	gboolean ret = my_wnck_get_cardinal_list (wnck_window_get_xid(window),
-	                                          XInternAtom(dpy, "_NET_WM_STRUT_PARTIAL", False),
+	                                          my_wnck_atom_get("_NET_WM_STRUT_PARTIAL"),
 	                                          &struts, &len);
 	/* if that fails, try reading the older, deprecated property */
 	if (!ret)
 		ret = my_wnck_get_cardinal_list (wnck_window_get_xid(window),
-		                                 XInternAtom(dpy, "_NET_WM_STRUT", False),
+		                                 my_wnck_atom_get("_NET_WM_STRUT"),
 		                                 &struts, &len);
 
 	if (len) {
@@ -1413,12 +1413,11 @@ int c_get_window_frame_extents(lua_State *lua)
 		// _NET_FRAME_EXTENTS
 		// Calculation from geometries
 
-		Display *dpy = gdk_x11_get_default_xdisplay();
 		gulong *extents = 0;
 		int len = 0;
 
 		my_wnck_get_cardinal_list (wnck_window_get_xid(window),
-		                           XInternAtom(dpy, "_NET_FRAME_EXTENTS", False),
+		                           my_wnck_atom_get("_NET_FRAME_EXTENTS"),
 		                           &extents, &len);
 		if (len >= 4) {
 			// _NET_FRAME_EXTENTS

@@ -226,7 +226,7 @@ gboolean get_decorated(Window xid /*WnckWindow *window*/)
 {
 	Display *disp = gdk_x11_get_default_xdisplay();
 	Atom type_ret;
-	Atom hints_atom = XInternAtom(disp, "_MOTIF_WM_HINTS", False);
+	Atom hints_atom = my_wnck_atom_get("_MOTIF_WM_HINTS");
 	int format_ret;
 	int err, result = 0;
 	unsigned long nitems_ret, bytes_after_ret, *prop_ret;
@@ -290,7 +290,7 @@ char* my_wnck_get_string_property(Window xwindow, Atom atom, gboolean *utf8)
 		return NULL;
 
 	retval = NULL;
-	XA_UTF8_STRING = XInternAtom(gdk_x11_get_default_xdisplay(), "UTF8_STRING", False);
+	XA_UTF8_STRING = my_wnck_atom_get("UTF8_STRING");
 
 	if (utf8)
 		*utf8 = False;
@@ -360,7 +360,7 @@ void my_wnck_set_string_property(Window xwindow, Atom atom, const gchar *const s
 {
 	const unsigned char *const str = (const unsigned char *)string;
 	Display *display = gdk_x11_get_default_xdisplay();
-	Atom type = utf8 ? XInternAtom(display, "UTF8_STRING", False) : XA_STRING;
+	Atom type = utf8 ? my_wnck_atom_get("UTF8_STRING") : XA_STRING;
 
 	devilspie2_error_trap_push();
 	XChangeProperty (display, xwindow, atom, type, 8, PropModeReplace, str, strlen(string));
@@ -471,8 +471,6 @@ int devilspie2_get_viewport_start(Window xid, int *x, int *y)
  */
 void my_window_set_window_type(Window xid, gchar *window_type)
 {
-	Display *display = gdk_x11_get_default_xdisplay();
-
 	Atom atoms[10];
 
 	/*
@@ -518,10 +516,10 @@ void my_window_set_window_type(Window xid, gchar *window_type)
 		type = g_strdup(window_type);
 	}
 
-	atoms[0] = XInternAtom(display, type, False);
+	atoms[0] = my_wnck_atom_get(type);
 
 	XChangeProperty(gdk_x11_get_default_xdisplay(), xid,
-	                XInternAtom(display, "_NET_WM_WINDOW_TYPE", False), XA_ATOM, 32,
+	                my_wnck_atom_get("_NET_WM_WINDOW_TYPE"), XA_ATOM, 32,
 	                PropModeReplace, (unsigned char *) &atoms, 1);
 
 	g_free(type);
@@ -533,10 +531,8 @@ void my_window_set_window_type(Window xid, gchar *window_type)
  */
 void my_window_set_opacity(Window xid, double value)
 {
-	Display *display = gdk_x11_get_default_xdisplay();
-
 	unsigned int opacity = (uint)(0xffffffff * value);
-	Atom atom_net_wm_opacity = XInternAtom(display, "_NET_WM_WINDOW_OPACITY", False);
+	Atom atom_net_wm_opacity = my_wnck_atom_get("_NET_WM_WINDOW_OPACITY");
 
 
 	XChangeProperty(gdk_x11_get_default_xdisplay(), xid,
