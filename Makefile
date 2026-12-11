@@ -31,7 +31,7 @@ OBJ=obj
 BIN=bin
 
 ifndef LUA
-	LUA=lua5.3
+	LUA=lua5.4
 endif
 
 # Some hardening by default.

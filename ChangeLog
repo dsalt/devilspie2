@@ -3,6 +3,7 @@ ChangeLog:
 ----------
 
 0.46
+	* Default to Lua 5.4.
 	* Converted README files to Markdown.
 	* Added a time-out for scripts.
 	  (Release build only; inactive if DEBUG is defined at build time.)
