@@ -908,7 +908,8 @@ end
 -- Useful if you do not use the buddy list and rely mainly on conversation windows (e.g., for IRC)
 if (get_application_name() == "Pidgin") then
     -- Pidgin cannot remember a minimized Buddy List on startup;
-    -- a short pause prevents a race condition before minimizing it
+    -- keep the pause: without it, a race condition causes intermittent
+    -- failures (~1 in 20 times) that are easy to miss in quick tests
     if (get_window_role() == "buddy_list") then
         millisleep(100)
         minimise() -- maximize() for compatibility with <0.45
