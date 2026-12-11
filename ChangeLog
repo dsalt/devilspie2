@@ -5,9 +5,22 @@ ChangeLog:
 0.46
 	* Default to Lua 5.4.
 	* Converted README files to Markdown.
-	* Added a time-out for scripts.
+	* Add a time-out for scripts.
 	  (Release build only; inactive if DEBUG is defined at build time.)
 	* Improved parameter checking (and better error messages).
+	* Avoid BadMatch errors which would be triggered when WM_NAME is not
+	  of type XA_STRING. (Using focus() to give a Firefox window the
+	  input focus would hit this.)
+	* Add functions:
+	  - get_process_owner()
+	  - get_window_is_minimised()
+	  - get_workspaces() (lists workspaces by name and by index)
+	  - get_active_workspace() and get_window_workspace()
+	  - millisleep() for brief sleeps
+	* Add an optional monitor number parameter to window positioning
+	  functions.
+	* Add a Georgian translation.
+	* Add scripts_window_open (for scripts to run on window open).
 
 0.45
 	* Fixes related to Lua version handling
