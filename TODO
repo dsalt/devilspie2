@@ -11,3 +11,5 @@ Handle CSD windows with overdraw (shadows etc.?)
 
 Support for Wayland? XWayland?
 - https://github.com/dsalt/devilspie2/issues/7
+
+Handle X11 atom type "COMPOUND_TEXT" in some way (like "UTF8_STRING"?)
