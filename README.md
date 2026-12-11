@@ -905,7 +905,7 @@ end
 
 ```
 -- Manage Pidgin windows independently by window role
--- Useful if you do not use the buddy list and only use conversation windows (e.g., for IRC)
+-- Useful if you do not use the buddy list and rely mainly on conversation windows (e.g., for IRC)
 if (get_application_name() == "Pidgin") then
     -- Pidgin cannot remember a minimized Buddy List on startup;
     -- a short pause prevents a race condition before minimizing it
