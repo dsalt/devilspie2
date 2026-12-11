@@ -25,6 +25,9 @@ command line options, sets up a list of script files that should be
 interpreted, and registers the signal for window_opened to the proper callback
 function.
 
+AI-generated output in patches or in bug reports may cause the patch or
+report to be ignored or treated as very low priority. Basically, don't be
+sloppy.
 
 Adding a new script function
 ============================

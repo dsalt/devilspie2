@@ -947,3 +947,6 @@ See [AUTHORS](AUTHORS).
 
 * IRC: irc://irc.libera.chat/#devilspie2
 
+AI-generated output in patches or in bug reports may cause the patch or
+report to be ignored or treated as very low priority. Basically, **don't be
+sloppy**.
