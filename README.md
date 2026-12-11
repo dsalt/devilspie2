@@ -807,7 +807,9 @@ The rest of the commands are used to modify the properties of the windows:
 
   *(Available from version 0.46)*
 
-### Function aliases
+### Compatibility with older versions
+
+#### Function aliases
 
 * [`get_window_is_maximized`](#user-content-get_window_is_maximised)
   <a name="get_window_is_maximized" />
@@ -835,6 +837,20 @@ The rest of the commands are used to modify the properties of the windows:
   <a name="set_opacity" />
 * [`focus`](#user-content-focus-window`)
   <a name="focus" />
+
+#### Alternative methods
+
+* [`millisleep`](#user-content-millisleep)
+
+  Both of these examples will sleep for 100 milliseconds.
+  ```lua
+  os.execute("sleep 0.1")
+  ```
+  If you have luaposix installed (package “lua-posix” in Debian etc.):
+  ```lua
+  nanosleep = require "posix.time".nanosleep
+  nanosleep{tv_nsec=100e6}
+  ```
 
 
 ### Simple script examples
@@ -889,13 +905,6 @@ if win_class == "emacs" or win_class == "Emacs" then
   -- normally faster (and avoids a possible visual effect), or init.el –
   -- using this LISP statement:
   --   (push '(fullscreen .  maximized) default-frame-alist)
-  --
-  -- 'millisleep' is new to 0.46. The 0.1s delay for older versions:
-  --   option 1:
-  --     os.execute("sleep 0.1")
-  --   option 2 (needs luaposix):
-  --     nanosleep = require "posix.time".nanosleep
-  --     nanosleep{tv_nsec=100e6}
   millisleep(100)
   maximise() -- maximize() for compatibility with <0.45
 end
