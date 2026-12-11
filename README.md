@@ -905,12 +905,19 @@ end
 
 ```
 -- Manage Pidgin windows independently by window role
+-- Useful if you do not use the buddy list and only use conversation windows (e.g., for IRC)
 if (get_application_name() == "Pidgin") then
     -- Pidgin cannot remember a minimized Buddy List on startup;
     -- a short pause prevents a race condition before minimizing it
     if (get_window_role() == "buddy_list") then
         millisleep(100)
         minimise() -- maximize() for compatibility with <0.45
+    end
+
+    -- Pidgin also does not remember maximized state for chat windows
+    -- (especially helpful for IRC or chat-only workflows without a buddy list)
+    if (get_window_role() == "conversation") then
+        maximize()
     end
 
 end
