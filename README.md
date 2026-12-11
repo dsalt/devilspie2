@@ -861,8 +861,10 @@ if (get_application_name() == "Firefox") then
 end
 ```
 
-**Showing handling of conflict between `devilspie2` and other programs (in this case,
-`emacs`):**
+#### Showing handling of conflict between `devilspie2` and other programs
+
+
+##### emacs
 
 This example uses [millisleep](#user-content-millisleep) to enforce a short
 delay.
@@ -896,6 +898,21 @@ if win_class == "emacs" or win_class == "Emacs" then
   --     nanosleep{tv_nsec=100e6}
   millisleep(100)
   maximise() -- maximize() for compatibility with <0.45
+end
+```
+
+##### pidgin
+
+```
+-- Manage Pidgin windows independently by window role
+if (get_application_name() == "Pidgin") then
+    -- Pidgin cannot remember a minimized Buddy List on startup;
+    -- a short pause prevents a race condition before minimizing it
+    if (get_window_role() == "buddy_list") then
+        millisleep(500)
+        minimise() -- maximize() for compatibility with <0.45
+    end
+
 end
 ```
 
