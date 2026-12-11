@@ -178,6 +178,8 @@ information:
     This is done by getting the owner (UID) of `/proc/<pid>/comm` with `stat()` 
     and mapping it to a username with `getpwuid()`.
 
+  *(Available from version 0.46)*
+
 * `get_window_geometry()`
   <a name="user-content-get-window-geometry" />
 
