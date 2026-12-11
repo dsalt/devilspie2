@@ -103,7 +103,11 @@ static guint32 current_time(void)
 	WnckWindow *window;
 	gulong wnd;
 	Display *dpy;
-	Atom prop;
+	Atom prop, proptype;
+	int propfmt;
+	unsigned long propcount, propbytes; // unused
+	unsigned char *proptext; // unused
+	int fail = 0;
 	XEvent xevent;
 
 	window = get_current_window();
@@ -112,8 +116,21 @@ static guint32 current_time(void)
 
 	dpy = gdk_x11_get_default_xdisplay();
 	wnd = wnck_window_get_xid(window);
+
+	devilspie2_error_trap_push();
+
 	prop = my_wnck_atom_get("WM_NAME");
-	XChangeProperty(dpy, wnd, prop, XA_STRING, 8, PropModeAppend, NULL, 0);
+	XGetWindowProperty(dpy, wnd, prop, 0, 0, False, AnyPropertyType, &proptype, &propfmt, &propcount, &propbytes, &proptext);
+
+	/* If it's not one of the usual string types, don't even try; just fail it */
+	if (propfmt == XA_STRING || propfmt == my_wnck_atom_get("UTF8_STRING") || propfmt == my_wnck_atom_get("COMPOUND_TEXT"))
+		XChangeProperty(dpy, wnd, prop, propfmt, 8, PropModeAppend, NULL, 0);
+	else
+		fail = 1;
+
+	/* Error/failure exit: return a "useful" default time */
+	if (devilspie2_error_trap_pop() || fail)
+		return -1;
 
 	/* Wait for the event to succeed */
 	XIfEvent(dpy, &xevent, current_time_cb, GUINT_TO_POINTER(wnd));
