@@ -909,7 +909,7 @@ if (get_application_name() == "Pidgin") then
     -- Pidgin cannot remember a minimized Buddy List on startup;
     -- a short pause prevents a race condition before minimizing it
     if (get_window_role() == "buddy_list") then
-        millisleep(500)
+        millisleep(100)
         minimise() -- maximize() for compatibility with <0.45
     end
 
