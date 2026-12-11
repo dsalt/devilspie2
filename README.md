@@ -907,7 +907,7 @@ end
 -- Manage Pidgin windows independently by window role
 -- Useful if you do not use the buddy list and rely mainly on conversation windows (e.g., for IRC)
 if get_application_name() == "Pidgin" then
-  -- Pidgin lacks startup-state options and does not persist minimized/maximized window states
+  -- Pidgin lacks startup-state options and does not persist minimised/maximised window states
   if get_window_role() == "buddy_list" then
     -- Keep the pause: without it, a race condition causes intermittent
     -- failures (~1 in 20 times) that are easy to miss in quick tests
