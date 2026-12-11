@@ -903,7 +903,7 @@ end
 
 ##### pidgin
 
-```
+```lua
 -- Manage Pidgin windows independently by window role
 -- Useful if you do not use the buddy list and rely mainly on conversation windows (e.g., for IRC)
 if get_application_name() == "Pidgin" then
