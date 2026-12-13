@@ -879,6 +879,19 @@ if (get_application_name() == "Firefox") then
 end
 ```
 
+#### Programs without a "start maximized" option
+
+##### mate-terminal
+
+```lua
+-- Maximize mate-terminal windows on open.
+-- Workaround for: https://github.com/mate-desktop/mate-terminal/issues/443
+-- (The gsettings `exec` key only applies to keyboard shortcuts, not menu/launcher launches.)
+if get_class_instance_name() == "mate-terminal" and get_window_type() == "WINDOW_TYPE_NORMAL" then
+  maximize()
+end
+```
+
 #### Showing handling of conflict between `devilspie2` and other programs
 
 
